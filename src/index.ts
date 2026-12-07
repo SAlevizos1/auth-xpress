@@ -1,9 +1,17 @@
 import express, { type Request, type Response } from 'express';
 import { router } from './routes/loginRoutes.js';
+import bodyParser from 'body-parser';
+import cookieSession from 'cookie-session';
 
 const app = express();
 
-app.use(express.urlencoded({ extended: true }));
+app.use(bodyParser.urlencoded({ extended: true }));
+app.use(cookieSession({
+  name: 'session',
+  keys: ['your-secret-key'],
+  maxAge: 24 * 60 * 60 * 1000 // 24 hours
+}));
+
 app.use(router);
 
 app.get('/', (req: Request, res: Response) => {

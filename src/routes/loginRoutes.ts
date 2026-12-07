@@ -1,5 +1,12 @@
 import { Router, type Request, type Response } from 'express';
 
+interface RequestWithBody extends Request {
+    body: {
+        username?: string;
+        password?: string;
+    };
+}
+
 const router = Router();
 
 router.get('/login', (req: Request, res: Response) => {
@@ -16,8 +23,13 @@ router.get('/login', (req: Request, res: Response) => {
     `);
 });
 
-router.post('/login', (req: Request, res: Response) => {
+router.post('/login', (req: RequestWithBody, res: Response) => {
     const { username, password } = req.body;
+
+    if (!username || !password) {
+        res.status(400).send('Username and password are required.');
+        return;
+    }
 
     res.send(`Received login data: Username - ${username}, Password - ${password}`);
 });
