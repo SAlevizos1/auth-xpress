@@ -9,7 +9,7 @@
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
     "module": "nodenext",
-    "target": "esnext",
+    "target": "es2024", // not esnext: Node 24 cannot run native decorators, so let tsc compile them down
     "types": ["node"],
     // For nodejs:
     // "lib": ["esnext"],

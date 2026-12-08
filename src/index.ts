@@ -1,7 +1,10 @@
-import express, { type Request, type Response } from 'express';
-import { router } from './routes/loginRoutes.js';
+import express from 'express';
 import bodyParser from 'body-parser';
 import cookieSession from 'cookie-session';
+import { AppRouter } from './AppRouter.js';
+// Importing the controllers runs their decorators, which register the routes.
+import './controllers/LoginController.js';
+import './controllers/RootController.js';
 
 const app = express();
 
@@ -12,15 +15,7 @@ app.use(cookieSession({
   maxAge: 24 * 60 * 60 * 1000 // 24 hours
 }));
 
-app.use(router);
-
-app.get('/', (req: Request, res: Response) => {
-  if (req.session?.loggedIn) {
-    res.send('You are logged in. <a href="/protected">Protected page</a> | <a href="/logout">Logout</a>');
-  } else {
-    res.send('You are not logged in. <a href="/login">Login</a>');
-  }
-});
+app.use(AppRouter.getInstance());
 
 app.listen(3000, () => {
   console.log('Server is running on http://localhost:3000');
